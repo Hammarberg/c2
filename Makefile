@@ -82,10 +82,16 @@ install: $(TARGET_EXEC)
 	install $(TARGET_EXEC) $(PREFIX)/bin
 	install -d $(PREFIX)/lib
 	cp -r c2lib $(PREFIX)/lib/
+	install -d $(PREFIX)/share/c2
+	cp -r examples $(PREFIX)/share/c2/
+	cp -r utils $(PREFIX)/share/c2/
+	cp LICENSE $(PREFIX)/share/c2/
+	cp README.md $(PREFIX)/share/c2/
 
 uninstall:
 	rm $(PREFIX)/bin/$(TARGET_EXEC)
 	rm -rf $(PREFIX)/lib/c2lib
+	rm -rf $(PREFIX)/share/c2
 
 -include $(DEPS)
 
